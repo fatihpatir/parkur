@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Codeman Parkur | PWA Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="game-container">
+        <div id="dynamic-island-container">
+            <div id="dynamic-island">
+                <span id="island-text"></span>
+            </div>
+        </div>
+        <div id="ui-layer">
+            <div id="header">
+                <div id="lives-container">❤️❤️❤️</div>
+                <div id="rank-badge">STAJYER</div>
+                <div id="score-container">
+                    <span id="score-label">LOC: <span id="score">0</span></span>
+                    <span id="bits-label">BITS: <span id="bits">0</span></span>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Info Modal -->
+        <div id="info-modal" class="hidden">
+            <div class="modal">
+                <h2>BİLGİ & KÜNYE</h2>
+                <div class="info-content">
+                    <p>Geliştirici: <a href="https://fatihpatir.github.io/web/" target="_blank" class="dev-link">Fatih
+                            PATIR</a></p>
+                    <hr>
+                    <h3>NASIL OYNANIR?</h3>
+                    <ul class="instructions">
+                        <li>🕹️ <strong>Hareket:</strong> Joystick veya Ok Tuşları</li>
+                        <li>🚀 <strong>Zıpla:</strong> Sağ Buton veya Boşluk</li>
+                        <li>🔫 <strong>Ateş:</strong> Sol Buton veya F Tuşu</li>
+                    </ul>
+                    <hr>
+                    <p>Virüslerden kaç, kodları topla ve en yüksek skoru yap!</p>
+                </div>
+                <button id="btn-close-info" class="close-btn">KAPAT</button>
+            </div>
+        </div>
+
+        <div id="customizer" class="modal hidden">
+            <h3>AYARLAR & KOSTÜM</h3>
+
+            <div class="setting-group">
+                <label>SES SEVİYESİ</label>
+                <div class="volume-control">
+                    <button id="btn-mute">🔊</button>
+                    <input type="range" id="volume-slider" min="0" max="100" value="50">
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>KARAKTER RENGİ</label>
+                <div class="color-options">
+                    <div class="color-opt active" data-color="#58a6ff" style="background: #58a6ff;"></div>
+                    <div class="color-opt" data-color="#238636" style="background: #238636;"></div>
+                    <div class="color-opt" data-color="#f85149" style="background: #f85149;"></div>
+                    <div class="color-opt" data-color="#bc8cff" style="background: #bc8cff;"></div>
+                    <div class="color-opt" data-color="#f2e05c" style="background: #f2e05c;"></div>
+                </div>
+            </div>
+
+            <button id="btn-close-custom" class="close-btn">KAYDET</button>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+        <div id="controls">
+            <div id="joystick-container">
+                <div id="joystick-base">
+                    <div id="joystick-stick"></div>
+                </div>
+            </div>
+
+            <div id="system-controls">
+                <button id="btn-info" class="icon-btn">ℹ️</button>
+                <button id="btn-pause" class="icon-btn">⏸</button>
+                <button id="btn-settings-fixed" class="icon-btn">⚙️</button>
+            </div>
+
+            <div id="action-buttons">
+                <button id="btn-shoot" class="control-btn action-btn">
+                    <span class="btn-icon">☄️</span>
+                    <span class="btn-text">ATEŞ</span>
+                </button>
+                <button id="btn-jump" class="control-btn">
+                    <span class="btn-icon">⚡</span>
+                    <span class="btn-text">ZIPLA</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- PWA Onboarding Splash -->
+        <div id="pwa-onboarding" class="hidden">
+            <div class="onboarding-card">
+                <div class="splash-icon">🚀</div>
+                <h2>HER ŞEY HAZIR!</h2>
+                <p>En iyi deneyim için oyunu ana ekrana ekle ve cihazını yan çevirerek oynamaya başla.</p>
+                <button id="btn-pwa-main" class="install-btn">OYUNU YÜKLE</button>
+                <button id="btn-skip-pwa" class="skip-btn">ŞİMDİ DEĞİL (TARAYICIDA OYNA)</button>
+            </div>
+        </div>
+
+        <div id="overlay" class="hidden">
+            <div class="modal">
+                <h1 class="glitch" data-text="KRİTİK HATA">KRİTİK HATA</h1>
+                <p id="final-score">Toplam Satır: 0</p>
+                <div class="menu-btns">
+                    <button id="btn-restart">YENİDEN DERLE</button>
+                    <!-- Removed unused buttons -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Shop Removed -->
+
+        <div id="orientation-warning" class="hidden">
+            <div class="warning-content">
+                <div class="rotate-icon">↺</div>
+                <h2>LÜTFEN CİHAZI ÇEVİRİN</h2>
+                <p>YATAY MOD GEREKLİDİR</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+
+</html>
